@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="om" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Test - Orthodox Cross</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Force mobile view for testing */
+        body { max-width: 400px; margin: 0 auto; }
+        .test-info { 
+            background: #fff3cd; 
+            padding: 10px; 
+            margin: 10px; 
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        /* Debug styles to make layout visible */
+        .hymn-content { 
+            border: 2px solid red !important; 
+        }
+        .hymn-lyrics { 
+            border: 2px solid blue !important; 
+        }
+        .hymn-image { 
+            border: 2px solid green !important; 
+            min-height: 200px !important;
+        }
+        
+        /* Force mobile styles for testing */
+        @media screen {
+            .hymn-header {
+                margin-bottom: 15px !important;
+                padding-bottom: 10px !important;
+            }
+            
+            .hymn-header h1 {
+                font-size: 1.8rem !important;
+                margin-bottom: 8px !important;
+            }
+            
+            .content-area {
+                padding: 15px !important;
+            }
+            
+            .content .hymn-content {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 15px !important;
+                grid-template-columns: none !important;
+                padding: 20px !important;
+                margin-top: 10px !important;
+            }
+            
+            .content .hymn-lyrics {
+                width: 100% !important;
+                position: static !important;
+                padding: 20px !important;
+                font-size: 1.1rem !important;
+                line-height: 1.7 !important;
+            }
+            
+            .content .hymn-lyrics h3 {
+                margin-bottom: 10px !important;
+                font-size: 1.1rem !important;
+            }
+            
+            .content .hymn-image {
+                position: static !important;
+                width: 100% !important;
+                height: 250px !important;
+                background-image: url('images/orthodox-cross.jpg') !important;
+                background-size: cover !important;
+                background-position: center !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <strong>Mobile Test:</strong> On mobile, the hymn title should be HIDDEN when lyrics are displayed. On desktop, the title should be visible. The orthodox cross image should appear BELOW the hymn text on mobile devices.
+    </div>
+    
+    <div class="content">
+        <div class="content-area">
+            <div class="content-section">
+                <div class="hymn-header">
+                    <!-- Title hidden on mobile, visible on desktop -->
+                    <h1 class="hymn-title desktop-only">Test Hymn Title</h1>
+                    <div class="hymn-meta">
+                        <button class="btn-download" title="Download Hymn">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hymn-content">
+                    <div class="hymn-lyrics">
+                        <h3 class="lyrics-header desktop-only">Qabxii Faarfannaa</h3>
+                        <div class="lyrics-text">
+                            This is a test hymn text.<br>
+                            The orthodox cross image should appear below this text on mobile.<br>
+                            On desktop, it should appear on the right side.<br><br>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit.<br>
+                            Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.<br>
+                            Ut enim ad minim veniam, quis nostrud exercitation.
+                        </div>
+                    </div>
+                    <div class="hymn-image"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

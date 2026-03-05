@@ -1,0 +1,1116 @@
+/* Simple Non-Responsive Design - Same for Desktop and Mobile */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+    background-color: #f1f1f1;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Header Styles - Desktop Style for All Devices */
+.header {
+    background-color: #282828;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    width: 100%;
+    position: relative;
+}
+
+.header-top {
+    padding: 15px 0;
+    border-bottom: 1px solid #444;
+}
+
+.header .container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: static;
+    left: auto;
+    transform: none;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.church-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #f1f1f1;
+    padding: 3px;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: white;
+    font-weight: 600;
+}
+
+.logo span {
+    font-size: 0.9rem;
+    color: #d4af37;
+    font-weight: 400;
+    display: block;
+    margin-top: 5px;
+}
+
+.header-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    max-width: 200px;
+}
+
+.search-box {
+    display: flex;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.2);
+    flex: 1;
+    min-width: 120px;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    padding: 3px 5px;
+    color: white;
+    width: 100%;
+    outline: none;
+    font-size: 0.75rem;
+}
+
+.search-box input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.search-box button {
+    background: transparent;
+    border: none;
+    padding: 3px 5px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.search-box button:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.lang-toggle {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 3px 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: auto;
+    min-width: 60px;
+    font-size: 0.75rem;
+}
+
+.lang-toggle:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main Layout */
+.main-container {
+    display: flex;
+    min-height: calc(100vh - 120px);
+}
+
+/* Sidebar - Desktop Style for All Devices */
+.sidebar {
+    width: 250px;
+    background: white;
+    border-right: 1px solid #d1d1d1;
+    overflow-y: auto;
+    min-height: calc(100vh - 120px);
+}
+
+.sidebar-content {
+    padding: 20px 0;
+}
+
+.section-links h3 {
+    color: #333;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    padding: 0 20px;
+    font-weight: 600;
+    border-bottom: 2px solid #d4af37;
+    padding-bottom: 8px;
+}
+
+.section-links ul {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.section-links li {
+    margin-bottom: 2px;
+}
+
+.section-links a {
+    display: block;
+    padding: 10px 20px;
+    color: #555;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.section-links a:hover {
+    background: #f1f1f1;
+    color: #333;
+    border-left: 3px solid #d4af37;
+    padding-left: 17px;
+}
+
+/* Main Content - Desktop Style for All Devices */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    background: white;
+}
+
+/* Hymn Display Styles */
+.hymn-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.hymn-header h1 {
+    color: #333;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+/* Desktop hymn content styles */
+.hymn-content {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 8px;
+    border-left: 4px solid #d4af37;
+    margin-top: 20px;
+    /* Add grid layout for desktop */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: start;
+    position: relative;
+}
+
+/* Desktop hymn lyrics styles */
+.hymn-lyrics {
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: #333;
+    font-family: 'Times New Roman', Times, serif;
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 10px 0 0 10px;
+    border-left: 4px solid #d4af37;
+    position: relative;
+    z-index: 2;
+}
+
+/* Desktop hymn image styles */
+.hymn-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background-image: url('../images/orthodox-cross.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 0 10px 10px 0;
+    z-index: 1;
+}
+
+.hymn-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(44, 24, 16, 0.1);
+    border-radius: 0 10px 10px 0;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: #d4af37;
+    margin-bottom: 20px;
+}
+
+.empty-state h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+.empty-state p {
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+/* Hymn Title List Styles */
+.hymn-titles-list {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.hymn-title-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #e0e0e0;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: white;
+}
+
+.hymn-title-item:hover {
+    background: #f8f9fa;
+    border-left: 4px solid #d4af37;
+    padding-left: 16px;
+}
+
+.hymn-title-item:last-child {
+    border-bottom: none;
+}
+
+.hymn-number {
+    color: #d4af37;
+    font-weight: 600;
+    margin-right: 12px;
+    min-width: 30px;
+}
+
+.hymn-title {
+    color: #333;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.mt-20 { margin-top: 20px; }
+.mb-20 { margin-bottom: 20px; }
+.p-20 { padding: 20px; }
+.hidden { display: none; }
+
+/* Loading Spinner */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #d4af37;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* =========================================
+   DESKTOP-ONLY STYLES FOR SIDE-BY-SIDE LAYOUT
+   ========================================= */
+
+/* Desktop-only styles for side-by-side layout */
+.desktop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: start;
+  position: relative;
+  min-height: 400px;
+}
+
+.hymn-image-desktop {
+  background-image: url('../images/orthodox-cross.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 0 10px 10px 0;
+  position: relative;
+}
+
+.hymn-image-desktop::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(44, 24, 16, 0.1);
+  border-radius: 0 10px 10px 0;
+}
+
+.desktop-grid .hymn-lyrics-only {
+  border-radius: 10px 0 0 10px;
+}
+
+/* =========================================
+   MOBILE LAYOUT FIXES
+   ========================================= */
+@media (max-width: 768px) {
+
+  /* Stack header content */
+  .header-top .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+  }
+
+  /* Logo block - center logo on first line */
+  .logo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: static;
+    left: auto;
+    transform: none;
+  }
+
+  /* Logo image centered on first line */
+  .church-logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  /* Text content on second line */
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .logo-text h1 {
+    font-size: 1.1rem;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .logo-text span {
+    font-size: 0.8rem;
+    margin: 0;
+    display: block;
+  }
+
+  /* Header actions positioned absolutely but adjusted for mobile */
+  .header-actions {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    margin-top: 10px;
+    justify-content: center;
+    transform: none;
+  }
+  }
+
+  .search-box {
+    flex: 0;
+    min-width: 105px;
+    max-width: 180px;
+  }
+
+  .search-box input {
+    font-size: 0.75rem;
+    padding: 6px 8px;
+  }
+
+  .search-box button {
+    padding: 6px 8px;
+  }
+
+  .lang-toggle {
+    font-size: 0.75rem;
+    padding: 6px 10px;
+    min-width: 70px;
+  }
+
+  /* Category welcome message styles */
+  .category-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    padding: 40px 20px;
+  }
+  
+  .category-welcome-content {
+    text-align: center;
+    max-width: 300px;
+  }
+  
+  .category-icon {
+    font-size: 4rem;
+    color: #d4af37;
+    margin-bottom: 20px;
+  }
+  
+  .category-welcome h2 {
+    color: #2c1810;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+  }
+  
+  .category-welcome p {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 25px;
+    line-height: 1.5;
+  }
+  
+  .welcome-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #f8f9fa;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border-left: 4px solid #d4af37;
+    font-size: 0.9rem;
+    color: #2c1810;
+  }
+  
+  .welcome-note i {
+    color: #d4af37;
+  }
+
+  /* Hide sidebar hymn titles list on mobile when lyrics are open */
+  .sidebar-hidden {
+    display: none !important;
+  }
+  
+  /* Make main content full width when sidebar is hidden */
+  .main-container.fullwidth {
+    display: block !important;
+  }
+  
+  .main-container.fullwidth .content {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  /* Mobile-optimized category and hymn title styles */
+  .category-view {
+    padding: 0 !important;
+  }
+  
+  .category-header.mobile-friendly {
+    background: linear-gradient(135deg, #2c1810 0%, #4a2c1a 100%);
+    color: white;
+    padding: 20px 15px;
+    margin: -15px -15px 20px -15px;
+    text-align: center;
+  }
+  
+  .category-header.mobile-friendly h1 {
+    font-size: 1.4rem !important;
+    margin-bottom: 8px !important;
+    color: white;
+    font-weight: 600;
+  }
+  
+  .category-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .hymn-count {
+    background: rgba(212, 175, 55, 0.2);
+    color: #d4af37;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  /* Mobile-optimized hymn titles container */
+  .hymn-titles-container {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .hymn-title-item.mobile-optimized {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    position: relative;
+  }
+
+  .hymn-title-item.mobile-optimized:hover,
+  .hymn-title-item.mobile-optimized:active {
+    background: #f8f9fa;
+    transform: translateX(5px);
+    border-left: 4px solid #d4af37;
+    padding-left: 16px;
+  }
+
+  .hymn-title-item.mobile-optimized:last-child {
+    border-bottom: none;
+  }
+
+  .hymn-item-content {
+    display: flex;
+    align-items: center;
+    flex: 1;
+  }
+
+  .hymn-number {
+    background: #d4af37;
+    color: white;
+    font-weight: 600;
+    margin-right: 15px;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .hymn-title-text {
+    color: #2c1810;
+    font-weight: 500;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  .hymn-arrow {
+    color: #d4af37;
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+  }
+
+  .hymn-title-item.mobile-optimized:hover .hymn-arrow {
+    transform: translateX(3px);
+  }
+
+  /* Fullscreen hymn lyrics styles */
+  .hymn-lyrics-fullscreen {
+    padding: 0 !important;
+    margin: -15px !important;
+    min-height: calc(100vh - 120px);
+    background: #f8f9fa;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .hymn-content-fullscreen {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px 15px 80px 15px; /* Extra bottom padding for fixed buttons */
+  }
+  
+  .hymn-lyrics-only {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-left: 4px solid #d4af37;
+    font-family: 'Times New Roman', Times, serif;
+    /* Make text selectable and copyable */
+    user-select: text;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    cursor: text;
+  }
+  
+  .lyrics-text-fullscreen {
+    font-family: 'Times New Roman', Times, serif !important;
+    font-size: 1.25rem !important;
+    line-height: 1.8 !important;
+    color: #2c1810;
+    text-align: justify;
+    /* Ensure text is copyable */
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    -ms-user-select: text !important;
+    cursor: text !important;
+    /* Prevent text from being hidden */
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+  }
+  
+  .hymn-image-mobile {
+    width: 100%;
+    height: 250px;
+    background-image: url('../images/orthodox-cross.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1;
+    /* Ensure image doesn't interfere with text selection */
+    pointer-events: none;
+  }
+  
+  .hymn-image-mobile::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(44, 24, 16, 0.1);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  
+  .hymn-actions-mobile {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    border-top: 1px solid #e0e0e0;
+    z-index: 1000;
+  }
+  
+  .btn-back-mobile {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+    margin-right: 10px;
+  }
+  
+  .btn-back-mobile:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+  }
+  
+  .btn-download-mobile {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+  }
+  
+  .btn-download-mobile:hover {
+    background: #218838;
+    transform: translateY(-1px);
+  }
+
+  /* Hide old desktop elements on mobile */
+  .hymn-title.desktop-only,
+  .lyrics-header.desktop-only {
+    display: none !important;
+  }
+
+  /* Mobile hymn header - reduce title space and hide when empty */
+  .hymn-header {
+    margin-bottom: 5px !important;
+    padding-bottom: 5px !important;
+    border-bottom: none !important;
+  }
+  
+  .hymn-header h1 {
+    font-size: 1.8rem !important;
+    margin-bottom: 8px !important;
+  }
+  
+  /* Increase main content space on mobile */
+  .content-area {
+    padding: 15px !important;
+  }
+  
+  .content-section {
+    margin: 0 !important;
+  }
+
+  /* Mobile hymn content layout - Orthodox cross below text */
+  .content .hymn-content {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px !important;
+    grid-template-columns: none !important;
+    background: #f8f9fa !important;
+    padding: 20px !important;
+    border-radius: 8px !important;
+    border-left: 4px solid #d4af37 !important;
+    margin-top: 10px !important;
+  }
+  
+  /* Hymn lyrics take full width on mobile with more space */
+  .content .hymn-lyrics {
+    width: 100% !important;
+    border-radius: 10px !important;
+    position: static !important;
+    z-index: auto !important;
+    background: #f8f9fa !important;
+    padding: 20px !important;
+    border-left: 4px solid #d4af37 !important;
+    font-family: 'Times New Roman', Times, serif !important;
+    font-size: 1.1rem !important;
+    line-height: 1.7 !important;
+  }
+  
+  /* Reduce hymn lyrics header space */
+  .content .hymn-lyrics h3 {
+    margin-bottom: 10px !important;
+    font-size: 1.1rem !important;
+  }
+  
+  /* Orthodox cross image below text on mobile */
+  .content .hymn-image {
+    position: static !important;
+    width: 100% !important;
+    height: 250px !important;
+    border-radius: 10px !important;
+    top: auto !important;
+    right: auto !important;
+    z-index: auto !important;
+    background-image: url('../images/orthodox-cross.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+  }
+  
+  /* Adjust overlay for mobile */
+  .content .hymn-image::before {
+    border-radius: 10px !important;
+  }
+}
+/* Desktop styles - restore original desktop layout */
+@media (min-width: 769px) {
+  /* Hide button text on desktop, keep icons only */
+  .nav-text {
+    display: none !important;
+  }
+  
+  /* Reset mobile-only styles for desktop */
+  .sidebar-hidden {
+    display: block !important;
+  }
+  
+  .main-container.fullwidth {
+    display: flex !important;
+  }
+  
+  .main-container.fullwidth .content {
+    width: auto !important;
+    margin-left: auto !important;
+  }
+  
+  /* Desktop hymn content - side by side layout - FORCE GRID */
+  body .content .hymn-content-fullscreen,
+  body .content-area .hymn-content-fullscreen,
+  body .main-container .content .hymn-content-fullscreen,
+  body .content .hymn-content,
+  body .content-area .hymn-content,
+  body .main-container .content .hymn-content {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0 !important;
+    flex-direction: row !important;
+    align-items: start !important;
+    position: relative !important;
+    background: transparent !important;
+    padding: 0 !important;
+    border-left: none !important;
+    margin-top: 30px !important;
+    min-height: 400px !important;
+  }
+  
+  /* Desktop hymn lyrics - left side - FORCE POSITIONING */
+  body .content .hymn-lyrics-only,
+  body .content-area .hymn-lyrics-only,
+  body .main-container .content .hymn-lyrics-only,
+  body .content .hymn-lyrics,
+  body .content-area .hymn-lyrics,
+  body .main-container .content .hymn-lyrics {
+    background: #f8f9fa !important;
+    padding: 30px !important;
+    border-radius: 10px 0 0 10px !important;
+    border-left: 4px solid #d4af37 !important;
+    position: relative !important;
+    z-index: 2 !important;
+    width: auto !important;
+    grid-column: 1 !important;
+    font-family: 'Times New Roman', Times, serif !important;
+    font-size: 1.1rem !important;
+    line-height: 1.8 !important;
+  }
+  
+  /* Desktop hymn image - right side - FORCE POSITIONING */
+  body .content .hymn-image-mobile,
+  body .content-area .hymn-image-mobile,
+  body .main-container .content .hymn-image-mobile,
+  body .content .hymn-image,
+  body .content-area .hymn-image,
+  body .main-container .content .hymn-image {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 400px !important;
+    grid-column: 2 !important;
+    background-image: url('../images/orthodox-cross.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    border-radius: 0 10px 10px 0 !important;
+    z-index: 1 !important;
+  }
+  
+  /* Desktop hymn image overlay - FORCE POSITIONING */
+  body .content .hymn-image-mobile::before,
+  body .content-area .hymn-image-mobile::before,
+  body .main-container .content .hymn-image-mobile::before,
+  body .content .hymn-image::before,
+  body .content-area .hymn-image::before,
+  body .main-container .content .hymn-image::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(44, 24, 16, 0.1) !important;
+    border-radius: 0 10px 10px 0 !important;
+  }
+
+  /* Desktop hymn display with original grid layout */
+  .hymn-lyrics-fullscreen {
+    padding: 30px !important;
+    margin: 0 !important;
+    min-height: auto !important;
+    background: white !important;
+  }
+  
+  .hymn-content-fullscreen {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    align-items: start !important;
+    position: relative !important;
+    margin-top: 30px !important;
+  }
+  
+  .hymn-lyrics-only {
+    background: #f8f9fa !important;
+    padding: 30px !important;
+    border-radius: 10px 0 0 10px !important;
+    border-left: 4px solid #d4af37 !important;
+    box-shadow: none !important;
+    position: relative !important;
+    z-index: 2 !important;
+    font-family: 'Times New Roman', Times, serif !important;
+  }
+  
+  .lyrics-text-fullscreen {
+    font-family: 'Times New Roman', Times, serif !important;
+    font-size: 1.1rem !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+    color: #333 !important;
+  }
+  
+  .hymn-image-mobile {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 50% !important;
+    height: 100% !important;
+    background-image: url('../images/orthodox-cross.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    border-radius: 0 10px 10px 0 !important;
+    z-index: 1 !important;
+    box-shadow: none !important;
+  }
+  
+  /* Add overlay back for desktop */
+  .hymn-image-mobile::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(44, 24, 16, 0.1) !important;
+    border-radius: 0 10px 10px 0 !important;
+  }
+  
+  .hymn-actions-mobile {
+    position: static !important;
+    background: transparent !important;
+    padding: 20px 0 0 0 !important;
+    box-shadow: none !important;
+    border-top: none !important;
+    justify-content: flex-start !important;
+    z-index: auto !important;
+  }
+  
+  .btn-back-mobile {
+    display: none !important;
+  }
+  
+  .btn-download-mobile {
+    background: #28a745 !important;
+    border-radius: 5px !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 10px 20px !important;
+  }
+  
+  /* Desktop category welcome */
+  .category-welcome {
+    min-height: 40vh !important;
+  }
+  
+  .category-welcome-content {
+    max-width: 500px !important;
+  }
+  
+  .category-icon {
+    font-size: 5rem !important;
+  }
+  
+  .category-welcome h2 {
+    font-size: 2rem !important;
+  }
+  
+  .category-welcome p {
+    font-size: 1.2rem !important;
+  }
+  
+  /* Show desktop hymn titles and headers */
+  .hymn-title.desktop-only,
+  .lyrics-header.desktop-only {
+    display: block !important;
+  }
+  
+  .hymn-header {
+    margin-bottom: 30px !important;
+    padding-bottom: 20px !important;
+    border-bottom: 2px solid #e0e0e0 !important;
+  }
+  
+  .hymn-header h1 {
+    font-size: 2.5rem !important;
+    margin-bottom: 15px !important;
+  }
+}

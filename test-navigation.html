@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="om" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Test - GAREE FAARUU YMYHKAO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Test styles to visualize the fix */
+        .debug-info {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 9999;
+        }
+        
+        .test-hymn {
+            background: #f0f8ff;
+            border: 2px solid #4169e1;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-info">
+        <div>Screen: <span id="screenSize"></span></div>
+        <div>Mode: <span id="currentMode">category</span></div>
+        <div>Section: <span id="currentSection">home</span></div>
+    </div>
+
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="logo">
+                    <img src="images/logo.png" alt="GAREE FAARUU YMYHKAO logo" class="church-logo">
+                    <h1>GAREE FAARUU YMYHKAO</h1>
+                    <span>Test Navigation Fix</span>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="globalSearch" placeholder="faarfannaa barbaadi...">
+                        <button type="button"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="main-nav">
+            <div class="container">
+                <ul class="nav-horizontal">
+                    <li class="nav-item" data-section="home">
+                        <a href="#" onclick="showSection('home')">
+                            <span class="nav-text">Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="maaskaalaa">
+                        <a href="#" onclick="showSection('maaskaalaa')">
+                            <span class="nav-text">Maaskaalaa</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-section="dhaloota">
+                        <a href="#" onclick="showSection('dhaloota')">
+                            <span class="nav-text">Dhaloota</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="section-links" id="home-links">
+                    <h3>Test Hymns</h3>
+                    <ul>
+                        <li><a href="#" onclick="loadTestHymn(1)">1. Test Hymn One</a></li>
+                        <li><a href="#" onclick="loadTestHymn(2)">2. Test Hymn Two</a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content" id="content">
+            <div class="content-area">
+                <div class="content-section">
+                    <h2>Navigation Test</h2>
+                    <p>Test the navigation fix:</p>
+                    <ol>
+                        <li>Click a hymn title → Main content shows hymn</li>
+                        <li>Click a category → Title hymns list should appear immediately</li>
+                        <li>No refresh required</li>
+                    </ol>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Simplified test functions
+        let currentSection = 'home';
+        
+        function showSection(sectionName) {
+            console.log('Showing section:', sectionName);
+            
+            // Update debug info
+            document.getElementById('currentSection').textContent = sectionName;
+            document.getElementById('currentMode').textContent = 'category';
+            
+            // Update active navigation
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            const activeItem = document.querySelector(`[data-section="${sectionName}"]`);
+            if (activeItem) activeItem.classList.add('active');
+            
+            currentSection = sectionName;
+            
+            // ✅ CRITICAL FIX: Always reset UI when clicking category
+            const sidebar = document.querySelector('.sidebar');
+            const contentArea = document.querySelector('.content-area');
+            
+            if (sidebar) sidebar.style.display = 'block';
+            if (contentArea) {
+                contentArea.innerHTML = '';
+                contentArea.style.display = 'block';
+            }
+            
+            // Show hymn titles for this section
+            showHymnTitlesForSection(sectionName);
+            
+            // Mobile behavior
+            if (window.innerWidth <= 768) {
+                document.body.classList.remove('mobile-hymn-view');
+                document.body.classList.add('mobile-category-view');
+            }
+        }
+        
+        function showHymnTitlesForSection(sectionName) {
+            const contentArea = document.querySelector('.content-area');
+            const testHymns = [
+                { id: 1, title: 'Test Hymn One' },
+                { id: 2, title: 'Test Hymn Two' },
+                { id: 3, title: 'Test Hymn Three' }
+            ];
+            
+            let html = `
+                <div class="content-section">
+                    <h2>${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)} Hymns</h2>
+                    <div class="hymn-titles-list">
+            `;
+            
+            testHymns.forEach((hymn, index) => {
+                html += `
+                    <div class="hymn-title-item" onclick="loadTestHymn(${hymn.id})">
+                        <span class="hymn-number">${index + 1}.</span>
+                        <span class="hymn-title">${hymn.title}</span>
+                    </div>
+                `;
+            });
+            
+            html += `</div></div>`;
+            contentArea.innerHTML = html;
+        }
+        
+        function loadTestHymn(hymnId) {
+            console.log('Loading hymn:', hymnId);
+            
+            // Update debug info
+            document.getElementById('currentMode').textContent = 'hymn';
+            
+            const contentArea = document.querySelector('.content-area');
+            const sidebar = document.querySelector('.sidebar');
+            
+            contentArea.innerHTML = `
+                <div class="test-hymn">
+                    <h1>Test Hymn ${hymnId}</h1>
+                    <p>This is the content of test hymn ${hymnId}.</p>
+                    <p><strong>✅ Fix Test:</strong> Now click any category above to see if the hymn titles list appears immediately!</p>
+                </div>
+            `;
+            
+            // Mobile behavior
+            if (window.innerWidth <= 768) {
+                document.body.classList.remove('mobile-category-view');
+                document.body.classList.add('mobile-hymn-view');
+                if (sidebar) sidebar.style.display = 'none';
+            }
+        }
+        
+        // Update screen size info
+        function updateDebugInfo() {
+            document.getElementById('screenSize').textContent = window.innerWidth + 'x' + window.innerHeight;
+        }
+        
+        window.addEventListener('resize', updateDebugInfo);
+        updateDebugInfo();
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+            if (window.innerWidth <= 768) {
+                document.body.classList.add('mobile-category-view');
+            }
+        });
+    </script>
+</body>
+</html>

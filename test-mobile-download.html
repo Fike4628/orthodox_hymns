@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Mobile Download</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #2c1810;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background: #2c1810;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin: 10px 0;
+        }
+        .btn:hover {
+            background: #4a2c1a;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #2196f3;
+        }
+        .device-info {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .success {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        .warning {
+            color: #ff9800;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-card">
+        <h1>📱 Mobile Download Test</h1>
+        
+        <div class="device-info" id="deviceInfo">
+            Detecting device...
+        </div>
+        
+        <div class="info">
+            <strong>Test Instructions:</strong>
+            <ol>
+                <li>Click the "Test Download" button below</li>
+                <li>Check if file downloads or opens</li>
+                <li>Verify the content is correct</li>
+            </ol>
+        </div>
+        
+        <button class="btn" onclick="testDownload()">
+            📥 Test Download
+        </button>
+        
+        <button class="btn" onclick="testDataUri()">
+            📄 Test Data URI (Mobile Method)
+        </button>
+        
+        <button class="btn" onclick="testBlob()">
+            💾 Test Blob (Desktop Method)
+        </button>
+        
+        <div id="result" style="margin-top: 20px;"></div>
+    </div>
+    
+    <div class="test-card">
+        <h2>Expected Behavior:</h2>
+        
+        <h3 class="success">✅ Android:</h3>
+        <ul>
+            <li>File downloads to Downloads folder</li>
+            <li>Filename: test_hymn.txt</li>
+            <li>Opens automatically or shows in notification</li>
+        </ul>
+        
+        <h3 class="warning">⚠️ iOS (iPhone/iPad):</h3>
+        <ul>
+            <li>Opens text in new tab</li>
+            <li>Shows alert with save instructions</li>
+            <li>User must long-press to copy or share</li>
+            <li>This is normal iOS behavior</li>
+        </ul>
+        
+        <h3 class="success">✅ Desktop:</h3>
+        <ul>
+            <li>File downloads immediately</li>
+            <li>Saves to default Downloads folder</li>
+            <li>Works on Chrome, Firefox, Edge, Safari</li>
+        </ul>
+    </div>
+
+    <script>
+        // Detect device
+        function detectDevice() {
+            const ua = navigator.userAgent;
+            const deviceInfo = document.getElementById('deviceInfo');
+            
+            let device = 'Desktop Browser';
+            let method = 'Blob Download';
+            
+            if (ua.match(/Android/i)) {
+                device = '🤖 Android Device';
+                method = 'Data URI Download';
+            } else if (ua.match(/iPhone|iPad|iPod/i)) {
+                device = '🍎 iOS Device (iPhone/iPad)';
+                method = 'Data URI + New Tab';
+            }
+            
+            deviceInfo.innerHTML = `
+                <strong>Device:</strong> ${device}<br>
+                <strong>Method:</strong> ${method}<br>
+                <strong>User Agent:</strong> ${ua.substring(0, 80)}...
+            `;
+        }
+        
+        // Test download function (same as in script.js)
+        function testDownload() {
+            const textContent = `Test Hymn Title
+
+This is a test hymn lyrics.
+Line 1 of the hymn
+Line 2 of the hymn
+Line 3 of the hymn
+
+This tests the mobile download functionality.
+`;
+            
+            const filename = 'test_hymn.txt';
+            
+            try {
+                if (navigator.userAgent.match(/Android|iPhone|iPad|iPod/i)) {
+                    // Mobile method
+                    const dataUri = 'data:text/plain;charset=utf-8,' + encodeURIComponent(textContent);
+                    const link = document.createElement('a');
+                    link.href = dataUri;
+                    link.download = filename;
+                    link.style.display = 'none';
+                    
+                    if (navigator.userAgent.match(/iPhone|iPad|iPod/i)) {
+                        // iOS
+                        link.target = '_blank';
+                        document.body.appendChild(link);
+                        link.click();
+                        setTimeout(() => {
+                            document.body.removeChild(link);
+                        }, 100);
+                        
+                        setTimeout(() => {
+                            alert('To save: Long press the text, then select "Copy" or "Share"');
+                        }, 500);
+                        
+                        showResult('iOS: Text opened in new tab. Follow instructions to save.', 'warning');
+                    } else {
+                        // Android
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        showResult('Android: File should download to Downloads folder.', 'success');
+                    }
+                } else {
+                    // Desktop method
+                    const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                    showResult('Desktop: File downloaded successfully.', 'success');
+                }
+            } catch (e) {
+                showResult('Error: ' + e.message, 'error');
+            }
+        }
+        
+        // Test data URI method
+        function testDataUri() {
+            const textContent = 'Test content for Data URI method';
+            const dataUri = 'data:text/plain;charset=utf-8,' + encodeURIComponent(textContent);
+            const link = document.createElement('a');
+            link.href = dataUri;
+            link.download = 'test_datauri.txt';
+            link.target = '_blank';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showResult('Data URI method executed. Check if file downloaded or opened.', 'success');
+        }
+        
+        // Test blob method
+        function testBlob() {
+            const textContent = 'Test content for Blob method';
+            const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'test_blob.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            showResult('Blob method executed. Check if file downloaded.', 'success');
+        }
+        
+        // Show result
+        function showResult(message, type) {
+            const result = document.getElementById('result');
+            const color = type === 'success' ? '#4caf50' : type === 'warning' ? '#ff9800' : '#f44336';
+            result.innerHTML = `
+                <div style="background: ${color}; color: white; padding: 15px; border-radius: 5px;">
+                    <strong>${type.toUpperCase()}:</strong> ${message}
+                </div>
+            `;
+        }
+        
+        // Run on load
+        detectDevice();
+    </script>
+</body>
+</html>

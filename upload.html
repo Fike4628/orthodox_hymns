@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+
+<html lang="om" dir="ltr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Faarfannaa - Ethiopian Orthodox Hymns</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        .upload-container {
+
+            max-width: 800px;
+
+            margin: 0 auto;
+
+            padding: 20px;
+
+        }
+
+        
+
+        .upload-form {
+
+            background: white;
+
+            border-radius: 10px;
+
+            padding: 30px;
+
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+
+        }
+
+        
+
+        .form-section {
+
+            margin-bottom: 30px;
+
+            padding: 20px;
+
+            border: 1px solid #e0e0e0;
+
+            border-radius: 8px;
+
+            background: #fafafa;
+
+        }
+
+        
+
+        .form-section h3 {
+
+            color: #2c1810;
+
+            margin-bottom: 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+        
+
+        .form-section h3 i {
+
+            color: #d4af37;
+
+        }
+
+        
+
+        .form-row {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 20px;
+
+            margin-bottom: 20px;
+
+        }
+
+        
+
+        .form-group {
+
+            margin-bottom: 20px;
+
+        }
+
+        
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #2c1810;
+
+            font-weight: 500;
+
+        }
+
+        
+
+        .form-control {
+
+            width: 100%;
+
+            padding: 12px 15px;
+
+            border: 2px solid #e0e0e0;
+
+            border-radius: 5px;
+
+            font-size: 1rem;
+
+            transition: border-color 0.3s;
+
+        }
+
+        
+
+        .form-control:focus {
+
+            outline: none;
+
+            border-color: #d4af37;
+
+            box-shadow: 0 0 0 2px rgba(212,175,55,0.2);
+
+        }
+
+        
+
+        textarea.form-control {
+
+            min-height: 120px;
+
+            resize: vertical;
+
+        }
+
+        
+
+        .file-upload {
+
+            position: relative;
+
+            display: inline-block;
+
+            cursor: pointer;
+
+            width: 100%;
+
+        }
+
+        
+
+        .file-upload input[type="file"] {
+
+            position: absolute;
+
+            opacity: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            cursor: pointer;
+
+        }
+
+        
+
+        .file-upload-label {
+
+            display: block;
+
+            padding: 20px;
+
+            border: 2px dashed #d4af37;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            background: #f8f9fa;
+
+            transition: all 0.3s;
+
+        }
+
+        
+
+        .file-upload:hover .file-upload-label {
+
+            background: #fff;
+
+            border-color: #2c1810;
+
+        }
+
+        
+
+        .file-upload-label i {
+
+            font-size: 3rem;
+
+            color: #d4af37;
+
+            margin-bottom: 10px;
+
+        }
+
+        
+
+        .file-info {
+
+            margin-top: 10px;
+
+            padding: 10px;
+
+            background: #e8f5e8;
+
+            border-radius: 5px;
+
+            display: none;
+
+        }
+
+        
+
+        .category-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+            gap: 15px;
+
+        }
+
+        
+
+        .category-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 10px;
+
+            border: 1px solid #e0e0e0;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            transition: all 0.3s;
+
+            background: white;
+
+        }
+
+        
+
+        .category-item:hover {
+
+            background: #f8f9fa;
+
+            border-color: #d4af37;
+
+        }
+
+        
+
+        .category-item input[type="checkbox"] {
+
+            margin: 0;
+
+            pointer-events: auto;
+
+        }
+
+        
+
+        .category-item label {
+
+            margin: 0;
+
+            cursor: pointer;
+
+            flex: 1;
+
+            user-select: none;
+
+        }
+
+        
+
+        .btn-upload {
+
+            background: #2c1810;
+
+            color: white;
+
+            padding: 15px 30px;
+
+            border: none;
+
+            border-radius: 5px;
+
+            font-size: 1.1rem;
+
+            cursor: pointer;
+
+            transition: all 0.3s;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+        
+
+        .btn-upload:hover {
+
+            background: #4a2c1a;
+
+            transform: translateY(-2px);
+
+        }
+
+        
+
+        .btn-upload:disabled {
+
+            background: #ccc;
+
+            cursor: not-allowed;
+
+            transform: none;
+
+        }
+
+        
+
+        .progress-container {
+
+            margin-top: 20px;
+
+            display: none;
+
+        }
+
+        
+
+        .progress-bar {
+
+            width: 100%;
+
+            height: 20px;
+
+            background: #e0e0e0;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+        }
+
+        
+
+        .progress-fill {
+
+            height: 100%;
+
+            background: linear-gradient(90deg, #d4af37, #2c1810);
+
+            width: 0%;
+
+            transition: width 0.3s;
+
+        }
+
+        
+
+        .success-message {
+
+            background: #d4edda;
+
+            color: #155724;
+
+            padding: 15px;
+
+            border-radius: 5px;
+
+            margin-top: 20px;
+
+            display: none;
+
+        }
+
+        
+
+        .error-message {
+
+            background: #f8d7da;
+
+            color: #721c24;
+
+            padding: 15px;
+
+            border-radius: 5px;
+
+            margin-top: 20px;
+
+            display: none;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="header-top">
+
+            <div class="container">
+
+                <div class="logo">
+
+                    <img src="images/logo.png" alt="GAREE FAARUU YMYHKAO logo" class="church-logo">
+
+                    <h1>GAREE FAARUU YMYHKAO</h1>
+
+                    <span>Haramaya University Oromo Language Choir</span>
+
+                </div>
+
+                <div class="header-actions">
+
+                    <a href="index.html" class="btn btn-secondary">
+
+                        <i class="fas fa-home"></i> Home
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <div class="main-container">
+
+        <main class="content">
+
+            <div class="upload-container">
+
+                <div class="upload-form">
+
+                    <h2 style="text-align: center; color: #2c1810; margin-bottom: 30px;">
+
+                        <i class="fas fa-cloud-upload-alt"></i> Upload Faarfannaa
+
+                    </h2>
+
+                    
+
+                    <form id="hymnUploadForm">
+
+                        <!-- Basic Information -->
+
+                        <div class="form-section">
+
+                            <h3><i class="fas fa-info-circle"></i> Odeeffannoo Guutuu</h3>
+
+                            
+
+                            <div class="form-group">
+
+                                <label for="titleOm">Maqaan Faarfannaa (Afaan Oromoo)</label>
+
+                                <input type="text" id="titleOm" name="title_om" class="form-control" required>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Lyrics -->
+
+                        <div class="form-section">
+
+                            <h3><i class="fas fa-file-alt"></i> Qabxii Faarfannaa</h3>
+
+                            
+
+                            <div class="form-group">
+
+                                <label for="lyricsOm">Qabxii Faarfannaa (Afaan Oromoo)</label>
+
+                                <textarea id="lyricsOm" name="lyrics_om" class="form-control" rows="6" placeholder="Qabxii faarfannaa kunoo galchi..." required></textarea>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Categories -->
+
+                        <div class="form-section">
+
+                            <h3><i class="fas fa-tags"></i> Gosaawwan</h3>
+
+                            
+
+                            <div class="category-grid">
+
+                                <div class="category-item">
+
+                                    <input type="checkbox" id="cat1" name="categories[]" value="1">
+
+                                    <label for="cat1">Fannoo (Finding of the Cross)</label>
+
+                                </div>
+
+                                <div class="category-item">
+
+                                    <input type="checkbox" id="cat2" name="categories[]" value="2">
+
+                                    <label for="cat2">Faarfannaa Dhaloota Kiristoos</label>
+
+                                </div>
+
+                                <div class="category-item">
+
+                                    <input type="checkbox" id="cat3" name="categories[]" value="3">
+
+                                    <label for="cat3">Faarfannaa Cuuphaa</label>
+
+                                </div>
+
+                                <div class="category-item">
+
+                                    <input type="checkbox" id="cat4" name="categories[]" value="4">
+
+                                    <label for="cat4">Faarfannaa Hosaa'iinaa</label>
+
+                                </div>
+
+                                <div class="category-item">
+
+                                    <input type="checkbox" id="cat5" name="categories[]" value="5">
+
+                                    <label for="cat5">Faarfannaa Du'aa Ka'uumsaa</label>
+
+                                </div>
+
+                                <div class="category-item">
+
+                                    <input type="checkbox" id="cat6" name="categories[]" value="6">
+
+                                    <label for="cat6">Faarfannaa Bara Haarawaa</label>
+
+                                </div>
+
+                                <div class="category-item">
+
+                                    <input type="checkbox" id="cat7" name="categories[]" value="7">
+
+                                    <label for="cat7">Faarfannaa Yeroo Hundaa</label>
+
+                                </div>
+
+                                <div class="category-item">
+
+                                    <input type="checkbox" id="cat8" name="categories[]" value="8">
+
+                                    <label for="cat8">Faarfannaa Dubartii Maariyaam</label>
+
+                                </div>
+
+                                <div class="category-item">
+
+                                    <input type="checkbox" id="cat9" name="categories[]" value="9">
+
+                                    <label for="cat9">Faarfannaa Ergammootaa</label>
+
+                                </div>
+
+                                <div class="category-item">
+
+                                    <input type="checkbox" id="cat10" name="categories[]" value="10">
+
+                                    <label for="cat10">Faarfannaa Qulqullootaa</label>
+
+                                </div>
+
+                                <div class="category-item">
+
+                                    <input type="checkbox" id="cat11" name="categories[]" value="11">
+
+                                    <label for="cat11">Faarfannaa Faaruu Gaabii</label>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Submit Button -->
+
+                        <div style="text-align: center; margin-top: 30px;">
+
+                            <button type="submit" class="btn-upload" id="submitBtn">
+
+                                <i class="fas fa-cloud-upload-alt"></i> Upload Faarfannaa
+
+                            </button>
+
+                        </div>
+
+
+
+                        <!-- Progress Bar -->
+
+                        <div class="progress-container" id="progressContainer">
+
+                            <div class="progress-bar">
+
+                                <div class="progress-fill" id="progressFill"></div>
+
+                            </div>
+
+                            <p style="text-align: center; margin-top: 10px;">
+
+                                <span id="progressText">0%</span> - Uploading...
+
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- Success/Error Messages -->
+
+                        <div class="success-message" id="successMessage">
+
+                            <i class="fas fa-check-circle"></i> Faarfannaa siifameera! Upload success!
+
+                        </div>
+
+                        
+
+                        <div class="error-message" id="errorMessage">
+
+                            <i class="fas fa-exclamation-circle"></i> <span id="errorText">Error uploading hymn</span>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+
+    <script>
+
+        // File upload handling - REMOVED (no longer needed)
+
+        
+
+        // Drag and drop functionality - REMOVED (no longer needed)
+
+        
+
+        // Form submission
+
+        document.getElementById('hymnUploadForm').addEventListener('submit', function(e) {
+
+            e.preventDefault();
+
+            
+
+            // Validate form
+
+            const titleOm = document.getElementById('titleOm').value.trim();
+
+            const lyricsOm = document.getElementById('lyricsOm').value.trim();
+
+            
+
+            console.log('Form validation:', { titleOm, lyricsOm });
+
+            
+
+            if (!titleOm) {
+
+                showError('Maqaan Faarfannaa (Afaan Oromoo) barbaachisa!');
+
+                return;
+
+            }
+
+            
+
+            if (!lyricsOm) {
+
+                showError('Qabxii Faarfannaa (Afaan Oromoo) barbaachisa!');
+
+                return;
+
+            }
+
+            
+
+            // Check at least one category is selected
+
+            const categories = document.querySelectorAll('input[name="categories[]"]:checked');
+
+            if (categories.length === 0) {
+
+                showError('Tokko yookiin ol kaan gosaawwan filadha!');
+
+                return;
+
+            }
+
+            
+
+            // Check for duplicate hymn title
+
+            const existingHymns = JSON.parse(localStorage.getItem('uploadedHymns') || '[]');
+
+            const duplicateHymn = existingHymns.find(hymn => 
+
+                hymn.title_om && hymn.title_om.toLowerCase().trim() === titleOm.toLowerCase().trim()
+
+            );
+
+            
+
+            if (duplicateHymn) {
+
+                showError('Faarfannaa kunoo already exists! Maqaan faarfannaa kun torsiitee jira. "Faarfannaa exists"!');
+
+                return;
+
+            }
+
+            
+
+            // Collect form data
+
+            const formData = {
+
+                title_om: titleOm,
+
+                lyrics_om: lyricsOm,
+
+                categories: Array.from(categories).map(cat => cat.value)
+
+            };
+
+            
+
+            console.log('Form data collected:', formData);
+
+            
+
+            // Simulate upload progress
+
+            simulateUpload(formData);
+
+        });
+
+
+
+        function simulateUpload(formData) {
+
+            const submitBtn = document.getElementById('submitBtn');
+
+            const progressContainer = document.getElementById('progressContainer');
+
+            const progressFill = document.getElementById('progressFill');
+
+            const progressText = document.getElementById('progressText');
+
+            
+
+            submitBtn.disabled = true;
+
+            progressContainer.style.display = 'block';
+
+            
+
+            console.log('Starting upload simulation...');
+
+            
+
+            let progress = 0;
+
+            const interval = setInterval(() => {
+
+                progress += Math.random() * 15;
+
+                if (progress > 100) progress = 100;
+
+                
+
+                progressFill.style.width = progress + '%';
+
+                progressText.textContent = Math.round(progress) + '%';
+
+                
+
+                if (progress >= 100) {
+
+                    clearInterval(interval);
+
+                    setTimeout(() => {
+
+                        console.log('Upload complete, saving to localStorage...');
+
+                        
+
+                        // Get existing hymns
+
+                        let uploadedHymns = [];
+
+                        try {
+
+                            const stored = localStorage.getItem('uploadedHymns');
+
+                            uploadedHymns = stored ? JSON.parse(stored) : [];
+
+                        } catch (e) {
+
+                            console.error('Error reading localStorage:', e);
+
+                            uploadedHymns = [];
+
+                        }
+
+                        
+
+                        const newHymn = {
+
+                            id: Date.now(),
+
+                            title_om: formData.title_om,
+
+                            lyrics_om: formData.lyrics_om,
+
+                            categories: formData.categories,
+
+                            duration: '0:00', // Default duration since no audio
+
+                            status: 'approved', // Default status
+
+                            plays: 0, // Initial play count
+
+                            created_at: new Date().toISOString(),
+
+                            updated_at: new Date().toISOString()
+
+                        };
+
+                        
+
+                        console.log('New hymn to save:', newHymn);
+
+                        
+
+                        uploadedHymns.push(newHymn);
+
+                        
+
+                        try {
+
+                            localStorage.setItem('uploadedHymns', JSON.stringify(uploadedHymns));
+
+                            console.log('Successfully saved to localStorage');
+
+                            console.log('Total hymns:', uploadedHymns.length);
+
+                            
+
+                            // Log activity for admin dashboard
+
+                            logUploadActivity(formData.title_om);
+
+                        } catch (e) {
+
+                            console.error('Error saving to localStorage:', e);
+
+                            showError('Error saving hymn: ' + e.message);
+
+                            return;
+
+                        }
+
+                        
+
+                        showSuccess();
+
+                        submitBtn.disabled = false;
+
+                        progressContainer.style.display = 'none';
+
+                        
+
+                        // Reset form
+
+                        document.getElementById('hymnUploadForm').reset();
+
+                        
+
+                        // Redirect to home after 2 seconds
+
+                        setTimeout(() => {
+
+                            console.log('Redirecting to home...');
+
+                            window.location.href = 'index.html';
+
+                        }, 2000);
+
+                    }, 1000);
+
+                }
+
+            }, 200);
+
+        }
+
+
+
+        function showSuccess() {
+
+            const successMessage = document.getElementById('successMessage');
+
+            successMessage.style.display = 'block';
+
+            setTimeout(() => {
+
+                successMessage.style.display = 'none';
+
+            }, 5000);
+
+        }
+
+
+
+        function showError(message) {
+
+            const errorMessage = document.getElementById('errorMessage');
+
+            const errorText = document.getElementById('errorText');
+
+            errorText.textContent = message;
+
+            errorMessage.style.display = 'block';
+
+            setTimeout(() => {
+
+                errorMessage.style.display = 'none';
+
+            }, 5000);
+
+        }
+
+
+
+        // Category selection enhancement
+
+        document.querySelectorAll('.category-item').forEach(item => {
+
+            item.addEventListener('click', function(e) {
+
+                // Prevent clicking on the checkbox itself from triggering the event twice
+
+                if (e.target.type !== 'checkbox') {
+
+                    const checkbox = this.querySelector('input[type="checkbox"]');
+
+                    checkbox.checked = !checkbox.checked;
+
+                    updateCategoryStyle(this, checkbox.checked);
+
+                }
+
+            });
+
+            
+
+            // Handle checkbox change directly
+
+            const checkbox = item.querySelector('input[type="checkbox"]');
+
+            checkbox.addEventListener('change', function() {
+
+                updateCategoryStyle(item, this.checked);
+
+            });
+
+        });
+
+        
+
+        function updateCategoryStyle(item, isChecked) {
+
+            if (isChecked) {
+
+                item.style.background = '#f8f9fa';
+
+                item.style.borderColor = '#d4af37';
+
+            } else {
+
+                item.style.background = 'white';
+
+                item.style.borderColor = '#e0e0e0';
+
+            }
+
+        }
+
+        
+
+        // Initialize category styles on page load
+
+        document.querySelectorAll('.category-item').forEach(item => {
+
+            const checkbox = item.querySelector('input[type="checkbox"]');
+
+            updateCategoryStyle(item, checkbox.checked);
+
+        });
+
+
+
+        // Function to log upload activity
+
+        function logUploadActivity(hymnTitle) {
+
+            const activityLog = JSON.parse(localStorage.getItem('activityLog') || '[]');
+
+            const now = new Date();
+
+            const timeAgo = 'Just now';
+
+            
+
+            activityLog.push({
+
+                time: timeAgo,
+
+                user: 'Admin',
+
+                action: 'Added hymn',
+
+                details: hymnTitle,
+
+                timestamp: now.toISOString()
+
+            });
+
+            
+
+            // Keep only last 50 activities
+
+            if (activityLog.length > 50) {
+
+                activityLog.splice(0, activityLog.length - 50);
+
+            }
+
+            
+
+            localStorage.setItem('activityLog', JSON.stringify(activityLog));
+
+            console.log('Activity logged:', hymnTitle);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+

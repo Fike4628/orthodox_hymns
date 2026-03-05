@@ -1,0 +1,245 @@
+═══════════════════════════════════════════════════════════════
+  ETHIOPIAN ORTHODOX HYMNS - INSTALLATION CHECKLIST
+═══════════════════════════════════════════════════════════════
+
+📋 PRE-INSTALLATION
+═══════════════════════════════════════════════════════════════
+[ ] XAMPP installed on your computer
+[ ] You know where your project folder is located
+[ ] You have access to phpMyAdmin
+
+🚀 STEP 1: START SERVICES
+═══════════════════════════════════════════════════════════════
+[ ] Open XAMPP Control Panel
+[ ] Click "Start" for Apache (should show green "Running")
+[ ] Click "Start" for MySQL (should show green "Running")
+[ ] Both services are running without errors
+
+💾 STEP 2: CREATE DATABASE
+═══════════════════════════════════════════════════════════════
+[ ] Open browser
+[ ] Go to: http://localhost/phpmyadmin
+[ ] Click "New" in left sidebar
+[ ] Database name: ethiopian_orthodox_hymns
+[ ] Collation: utf8mb4_unicode_ci
+[ ] Click "Create"
+[ ] Database appears in left sidebar
+
+📥 STEP 3: IMPORT SCHEMA
+═══════════════════════════════════════════════════════════════
+[ ] In phpMyAdmin, click on "ethiopian_orthodox_hymns" database
+[ ] Click "Import" tab at the top
+[ ] Click "Choose File"
+[ ] Navigate to: your-project/database/schema.sql
+[ ] Click "Go" at bottom
+[ ] Success message appears
+[ ] See tables in left sidebar (hymns, categories, users, etc.)
+
+🔧 STEP 4: UPDATE SCHEMA (Remove Audio Requirement)
+═══════════════════════════════════════════════════════════════
+[ ] Still in phpMyAdmin, database selected
+[ ] Click "SQL" tab at the top
+[ ] Open file: your-project/database/schema_updated.sql
+[ ] Copy ALL contents
+[ ] Paste into SQL query box
+[ ] Click "Go"
+[ ] Success message appears
+
+👤 STEP 5: FIX USERS AND CATEGORIES (CRITICAL!)
+═══════════════════════════════════════════════════════════════
+[ ] Still in phpMyAdmin, database selected
+[ ] Click "SQL" tab at the top
+[ ] Open file: your-project/database/fix_users_and_categories.sql
+[ ] Copy ALL contents
+[ ] Paste into SQL query box
+[ ] Click "Go"
+[ ] See message: "Users created: 1 row"
+[ ] See message: "Categories created: 11 rows"
+[ ] Verify: Click "users" table, see admin user (ID=1)
+[ ] Verify: Click "categories" table, see 11 categories
+
+✅ STEP 6: VERIFY SETUP
+═══════════════════════════════════════════════════════════════
+[ ] Open browser
+[ ] Go to: http://localhost/your-project-folder/verify-setup.php
+[ ] See progress bar showing percentage
+[ ] All tests show green checkmarks (✅)
+[ ] Progress bar shows 100% or close to it
+[ ] No red X marks (❌)
+
+🧪 STEP 7: TEST DATABASE CONNECTION
+═══════════════════════════════════════════════════════════════
+[ ] Go to: http://localhost/your-project-folder/test-db-connection.php
+[ ] PHP Configuration section shows green
+[ ] Database Connection shows green
+[ ] Query successful
+[ ] Table structure displayed
+[ ] Admin user (ID=1) exists ✅
+[ ] All 11 categories exist ✅
+[ ] No error messages
+
+📤 STEP 8: TEST UPLOAD
+═══════════════════════════════════════════════════════════════
+[ ] Go to: http://localhost/your-project-folder/upload.php
+[ ] Page loads without errors
+[ ] Form displays correctly
+[ ] Fill in Title: "Test Hymn"
+[ ] Fill in Lyrics: "Test lyrics content"
+[ ] Select a Category from dropdown
+[ ] Click "Upload Faarfannaa"
+[ ] See success message: "Faarfannaa siifameera!"
+[ ] No error messages
+
+🔍 STEP 9: VERIFY IN DATABASE
+═══════════════════════════════════════════════════════════════
+[ ] Go back to phpMyAdmin
+[ ] Click on "ethiopian_orthodox_hymns" database
+[ ] Click on "hymns" table
+[ ] Click "Browse" tab
+[ ] See your test hymn in the list
+[ ] title_om shows "Test Hymn"
+[ ] lyrics_om shows "Test lyrics content"
+[ ] uploaded_by shows "1" (admin user)
+[ ] status shows "approved"
+[ ] created_at shows current date/time
+
+📊 STEP 10: CHECK ADMIN DASHBOARD
+═══════════════════════════════════════════════════════════════
+[ ] Go to: http://localhost/your-project-folder/admin.html
+[ ] Page loads correctly
+[ ] Dashboard shows statistics
+[ ] Can see uploaded hymn in list
+[ ] All menu items work
+
+📝 STEP 11: CHECK LOGS
+═══════════════════════════════════════════════════════════════
+[ ] Navigate to: your-project-folder/logs/
+[ ] Folder exists
+[ ] Check php_errors.log (should be empty or minimal)
+[ ] Check upload_errors.log (should be empty or minimal)
+[ ] No critical errors present
+
+═══════════════════════════════════════════════════════════════
+  TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+IF "FOREIGN KEY CONSTRAINT" ERROR:
+─────────────────────────────────────────────────────────────
+[ ] This means admin user (ID=1) doesn't exist
+[ ] Run: database/fix_users_and_categories.sql in phpMyAdmin
+[ ] This creates admin user and all 11 categories
+[ ] See: FIX_UPLOAD_ERROR.md for detailed instructions
+[ ] Try uploading again
+
+IF ONLY 8 CATEGORIES SHOWING (NEED 11):
+─────────────────────────────────────────────────────────────
+[ ] Run: database/fix_users_and_categories.sql in phpMyAdmin
+[ ] This adds all 11 categories in Oromo language
+[ ] Refresh upload.php page
+[ ] Should now see all 11 categories
+
+IF DATABASE CONNECTION FAILS:
+─────────────────────────────────────────────────────────────
+[ ] Check XAMPP MySQL is running (green in control panel)
+[ ] Verify database name is exactly: ethiopian_orthodox_hymns
+[ ] Check config/database.php has correct credentials:
+    - host: localhost
+    - username: root
+    - password: (empty for XAMPP)
+[ ] Try stopping and starting MySQL in XAMPP
+
+IF UPLOAD DOESN'T SAVE TO DATABASE:
+─────────────────────────────────────────────────────────────
+[ ] Check logs/upload_errors.log for error messages
+[ ] Open browser console (F12) and check for JavaScript errors
+[ ] Run verify-setup.php and check all tests pass
+[ ] Verify schema.sql was imported correctly
+[ ] Run schema_updated.sql to make audio_path optional
+
+IF "COLUMN 'audio_path' CANNOT BE NULL" ERROR:
+─────────────────────────────────────────────────────────────
+[ ] Run database/schema_updated.sql in phpMyAdmin
+[ ] This makes audio_path optional
+[ ] Try uploading again
+
+IF PAGE SHOWS PHP CODE INSTEAD OF RUNNING:
+─────────────────────────────────────────────────────────────
+[ ] Check Apache is running in XAMPP
+[ ] Make sure you're accessing via http://localhost/
+[ ] Not opening files directly from file explorer
+[ ] Check .htaccess file exists in project root
+
+═══════════════════════════════════════════════════════════════
+  SUCCESS INDICATORS
+═══════════════════════════════════════════════════════════════
+
+✅ You know it's working when:
+─────────────────────────────────────────────────────────────
+✓ verify-setup.php shows 100% complete
+✓ test-db-connection.php shows all green checkmarks
+✓ Can upload hymn via upload.php without errors
+✓ Hymn appears in phpMyAdmin hymns table immediately
+✓ No errors in logs/ directory
+✓ Admin dashboard loads and shows uploaded hymns
+✓ Browser console (F12) shows no errors
+
+═══════════════════════════════════════════════════════════════
+  QUICK REFERENCE URLS
+═══════════════════════════════════════════════════════════════
+
+Installation Wizard:  http://localhost/your-project/install.php
+Verify Setup:         http://localhost/your-project/verify-setup.php
+Test Connection:      http://localhost/your-project/test-db-connection.php
+Upload Form:          http://localhost/your-project/upload.php
+Admin Dashboard:      http://localhost/your-project/admin.html
+Home Page:            http://localhost/your-project/index.html
+phpMyAdmin:           http://localhost/phpmyadmin
+
+═══════════════════════════════════════════════════════════════
+  DOCUMENTATION FILES
+═══════════════════════════════════════════════════════════════
+
+README.md                 - Project overview
+SETUP_INSTRUCTIONS.md     - Detailed setup guide
+QUICK_START.md            - Quick reference
+FIXES_SUMMARY.md          - List of all fixes made
+INSTALLATION_CHECKLIST.txt - This file
+
+═══════════════════════════════════════════════════════════════
+  NEXT STEPS AFTER INSTALLATION
+═══════════════════════════════════════════════════════════════
+
+[ ] Delete test hymn from database
+[ ] Upload real hymns
+[ ] Customize categories if needed
+[ ] Set up user accounts
+[ ] Configure system settings
+[ ] Test on different browsers
+[ ] Test on mobile devices
+[ ] Backup database regularly
+
+═══════════════════════════════════════════════════════════════
+  IMPORTANT NOTES
+═══════════════════════════════════════════════════════════════
+
+⚠️  Always use upload.php (NOT upload.html)
+⚠️  Check logs/ directory if something goes wrong
+⚠️  Keep XAMPP running while using the system
+⚠️  Backup database before making changes
+⚠️  Default admin password: admin123 (change it!)
+
+═══════════════════════════════════════════════════════════════
+
+Installation Date: _______________
+Installed By: _______________
+Project Location: _______________
+Database Name: ethiopian_orthodox_hymns
+Status: [ ] Complete  [ ] In Progress  [ ] Issues
+
+Notes:
+_________________________________________________________________
+_________________________________________________________________
+_________________________________________________________________
+_________________________________________________________________
+
+═══════════════════════════════════════════════════════════════

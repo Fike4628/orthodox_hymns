@@ -1,0 +1,161 @@
+================================================================================
+QUICK FIX GUIDE - Mobile Hymn Issues
+================================================================================
+
+PROBLEM 1: Unwanted Hymns Appearing
+------------------------------------
+3 sample hymns show up without uploading:
+- Faarfanna Dubartii Maariyaam
+- Faarfanna Faasikaa  
+- Faarfanna Tsoome Nebiyat
+
+FIX: Run this SQL in phpMyAdmin:
+------------------------------------
+DELETE FROM hymns 
+WHERE title LIKE '%የእመቤታችን ማርያም%' 
+   OR title LIKE '%የጾመ ነቢያት%' 
+   OR title LIKE '%የፋሲካ%'
+   OR lyrics LIKE '%ማርያም ማርያም%'
+   OR lyrics LIKE '%ጾመ ነቢያት%'
+   OR lyrics LIKE '%ፋሲካ በዓል%';
+
+RESULT: ✅ Unwanted hymns removed from database
+
+
+PROBLEM 2: Hymn Text Not Copyable on Mobile
+--------------------------------------------
+When clicking hymn, text appears but can't be selected/copied.
+
+FIX: Updated css/responsive.css
+--------------------------------
+Added user-select: text properties to make text selectable
+
+RESULT: ✅ Users can now long-press and copy text on mobile
+
+
+PROBLEM 3: Hymns Disappear After Opening
+-----------------------------------------
+Hymn opens but disappears after a few seconds.
+
+FIX: Updated js/load-hymns-from-db.js
+--------------------------------------
+Modified auto-refresh to skip when user is viewing a hymn
+
+RESULT: ✅ Hymns stay visible permanently
+
+
+DEPLOYMENT STEPS
+================================================================================
+
+1. REMOVE UNWANTED HYMNS
+   - Go to phpMyAdmin in InfinityFree
+   - Select your database
+   - Click "SQL" tab
+   - Paste and run the DELETE query above
+   - Click "Go"
+
+2. UPLOAD UPDATED FILES (via FTP)
+   - css/responsive.css
+   - css/style.css
+   - js/load-hymns-from-db.js
+
+3. CLEAR CACHE
+   - Mobile: Clear browser cache
+   - Desktop: Hard refresh (Ctrl+F5)
+
+4. TEST
+   - Open hymn on mobile
+   - Try to copy text (long-press)
+   - Wait 30+ seconds - should stay visible
+   - Verify unwanted hymns are gone
+
+
+TESTING CHECKLIST
+================================================================================
+□ Unwanted hymns removed from homepage
+□ Can select hymn text on mobile (long-press)
+□ Can copy text to clipboard
+□ Hymn stays visible after 30+ seconds
+□ Auto-refresh still updates sidebar list
+□ No JavaScript errors in console
+
+
+EXPECTED BEHAVIOR
+================================================================================
+
+MOBILE (Android/iOS):
+- Long-press on hymn text → Selection handles appear
+- Can copy text to clipboard
+- Can share text via share menu
+- Hymn stays visible indefinitely
+- Only uploaded hymns appear in list
+
+DESKTOP:
+- Click and drag to select text
+- Ctrl+C to copy
+- Hymn stays visible permanently
+- Auto-refresh updates sidebar only
+
+
+FILES CHANGED
+================================================================================
+1. css/responsive.css - Text copyability
+2. css/style.css - Content stability
+3. js/load-hymns-from-db.js - Auto-refresh logic
+4. database/remove_sample_hymns.sql - Remove unwanted hymns (NEW)
+
+
+VERIFICATION
+================================================================================
+
+Check unwanted hymns removed:
+SELECT COUNT(*) FROM hymns WHERE title LIKE '%ማርያም%';
+-- Should return 0
+
+Check hymn persistence:
+1. Open hymn on mobile
+2. Wait 35 seconds
+3. Check console: "Skipping auto-refresh - user is viewing a hymn"
+4. Hymn should still be visible
+
+Check text copyability:
+1. Open hymn on mobile
+2. Long-press on text
+3. Selection handles should appear
+4. Copy option should work
+
+
+TROUBLESHOOTING
+================================================================================
+
+Unwanted hymns still appear:
+→ Run SQL delete query again
+→ Clear browser cache
+→ Refresh page
+
+Text not copyable:
+→ Clear browser cache completely
+→ Verify css/responsive.css uploaded
+→ Check for CSS errors in console
+
+Hymns still disappear:
+→ Verify js/load-hymns-from-db.js uploaded
+→ Check console for JavaScript errors
+→ Look for "Skipping auto-refresh" message
+
+
+SUCCESS INDICATORS
+================================================================================
+✅ Only uploaded hymns visible on homepage
+✅ Hymn text is selectable on mobile
+✅ Text can be copied to clipboard
+✅ Hymns stay visible permanently
+✅ Auto-refresh works without disrupting reading
+✅ Excellent mobile user experience
+
+
+SUPPORT
+================================================================================
+For detailed information, see: MOBILE_HYMN_FIXES.md
+
+================================================================================
